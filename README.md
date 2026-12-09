@@ -23,7 +23,22 @@
 - 从页面渲染内容还原 Markdown（标题、列表、加粗、代码块含语言标注）；
 - 图片自动下载为本地文件，相对路径引用；下载失败（10 秒超时）自动回退原外链；
 - 内置 zip 打包器，无外部 CDN 依赖；
+- zip 内含 `export-info.json` 标记（标题、来源网址、导出时间），供自动整理脚本识别；
 - 看一页导一页，请求节奏与正常浏览一致。
+
+## 自动整理（推荐搭配）
+
+`organize.py` + `organize.bat`：监视下载文件夹，发现本项目导出的 zip 自动解压到统一笔记目录，原 zip 归档到 `_mianshiya_zips/`。只认带标记的 zip（旧版 zip 按结构兼容识别），不会误解压其他压缩包。
+
+```powershell
+py -I organize.py            # 首次运行询问两个文件夹, 之后常驻监视
+py -I organize.py --config   # 重新选择文件夹
+py -I organize.py --watch "D:/下载" --dest "D:/面试笔记"   # 直接指定
+py -I organize.py --once     # 只处理当前已有 zip 后退出
+```
+
+或直接双击 `organize.bat`。配置存于脚本旁 `config.json`，也可手动编辑。
+解压结果：`笔记目录/<题目标题>/<题目>.md + images/`，重名覆盖（便于更新笔记）。
 
 ## Python 备用脚本
 

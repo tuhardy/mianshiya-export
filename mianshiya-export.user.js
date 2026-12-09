@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         面试鸭题目一键导出 Markdown
 // @namespace    local.mianshiya.export
-// @version      1.4
-// @description  浏览题目时点右下角按钮，导出 zip（Markdown + 原格式图片），解压后 Typora/Obsidian 离线可看
+// @version      1.5
+// @description  浏览题目时点右下角按钮，导出 zip（Markdown + 原格式图片 + 标记文件），配合 organize.py 自动解压归档
 // @match        https://www.mianshiya.com/*
 // @grant        GM_xmlhttpRequest
 // @connect      pic.code-nav.cn
@@ -182,6 +182,13 @@
         }
       }
       btn.textContent = '打包中…';
+      files.push({
+        name: 'export-info.json',
+        data: new TextEncoder().encode(JSON.stringify({
+          tool: 'mianshiya-export', title, url: location.href,
+          exportedAt: new Date().toISOString()
+        }, null, 2))
+      });
       files.push({ name: safeTitle + '.md', data: new TextEncoder().encode('# ' + title + '\n\n' + md) });
       const blob = makeZip(files);
       const a = document.createElement('a');
